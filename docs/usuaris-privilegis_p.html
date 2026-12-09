@@ -588,9 +588,26 @@ GRANT SELECT ON alumnes TO joan WITH GRANT OPTION; </pre>
       <p>==> Els privilegis no es carreguen només en establir la sessió, sinó que postgresql 
         Comprova els privilegis d'accés dinàmicament quan el codi SQL s'executa.</p>
   <hr>
+
+<h3><strong>🔐 Principi del mínim privilegi (Least Privilege)</strong></h3>
+<p>El principi del mínim privilegi estableix que cada usuari, aplicació o procés ha de tindre <strong>únicament els permisos imprescindibles per a realitzar les seues funcions</strong>, i cap privilegi addicional.</p>
+<p>Això permet:</p>
+<ul>
+    <li>Reduir el risc d'accessos no autoritzats.</li>
+    <li>Limitar els danys en cas que un compte siga compromés.</li>
+    <li>Evitar modificacions o eliminacions accidentals de dades.</li>
+    <li>Reduir l'impacte dels errors humans.</li>
+</ul>
+<p><strong>Exemple en PostgreSQL:</strong></p>
+<ul>
+    <li>Un usuari que només necessita consultar dades hauria de tindre <code>SELECT</code>, però no <code>INSERT</code>, <code>UPDATE</code> ni <code>DELETE</code>.</li>
+    <li>Un usuari que gestiona una aplicació no hauria de ser <code>SUPERUSER</code>.</li>
+    <li>Un usuari que només necessita accedir a un esquema no hauria de tindre permisos sobre tots els esquemes de la base de dades.</li>
+</ul>
+<p class="tips"> No s'han de concedir tots els permisos per comoditat. S'han de concedir només els necessaris.</p>  
  
    <hr> <h3>👀 Consultes útils</h3>
-   <h4>Vistes relacionades </h4>
+   <h4>Vistes relacionades (DD)</h4>
    <ul>
     <li>pg_roles   ==>   privilegis de sistema</li>
     <li>information_schema.role_table_grants  ==> privilegis sobre objectes</li>

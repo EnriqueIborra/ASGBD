@@ -28,6 +28,7 @@
   <a href="#proc-func">Procediments-Funcions</a>
   <a href="#procediments">Procediments en Postgresql</a>
   <a href="#funcions">Funcions en Postgresql</a>
+  <a href="#esdeveniments">Esdeveniments</a>
   <a href="#disparadors">Disparadors / triggers</a>
   <a href="#seq">Seqüències</a>
   <a href="#cursors">Cursors</a>
@@ -49,17 +50,23 @@
       <ul>
         <li>Estalvi de temps</li>
         <li>Reducció costos administració</li>
-        <li>Reducció errors ( humà)</li>
+        <li>Reducció dels errors humans</li>
+        <li>Major control i consistència de les dades.</li>
+        <li>Execució automàtica de tasques de manteniment.</li>
       </ul>
 
-      <h3>Tipus</h3>
+      <h3>Tipus de mecanismes d'automatització</h3>
+      <h4>1. Programació de tasques (Jobs)</h4>
+      <p>Permeten executar instruccions o processos automàticament en moments determinats o amb una periodicitat establida. </p>
       <ul>
         <li>Programa extern (al SGBD)</li>
         <ul><li> Programador de Tasques de Windows, Crontab en Linux, etc..</li> <li>pgAgent</li></ul>
-        <li>Programa intern : <code>jobs =</code> pg_cron +  cron.schedule()</li>
+        <li>Programa intern/integrat : <code>jobs =</code> pg_cron +  cron.schedule()</li>
       </ul>
+      <h4>2. Disparadors (Triggers)</h4>
+      <p>Permeten executar automàticament una funció quan es produeix un esdeveniment determinat en la base de dades. </p>
 
-      <h3>Rutina</h3>
+      <hr><h3>Rutina</h3>
       <ul>
         <li>Script, guió, programa o seqüència de comandos que permeten dur a terme el processament d'unes certes accions</li>
         <li>Quan és creada rep un nom que permet que siga invocada tantes vegades com siga necessari</li>
@@ -110,13 +117,15 @@ INSERT (inserir dades), UPDATE (actualitzar dades), DELETE (esborrar dades), i a
 
   <section id="blocs">
     <br>
-    <h2>🧾 Bloc <strong><code>DO</code></strong> en PL/pgSQL</h2>
+    <h2>🧾 Blocs de codi : Bloc <strong><code>DO</code></strong> en PL/pgSQL</h2>
     <p>Abans de començar a posar codi dins de blocs hem de familiaritzar-mos amb les eines d'edició de codi del nostre entorn. En postgres es pot 
       editar codi des de <strong><code>psql</code></strong> o des de <strong><code>pgAmin4</code></strong>. Cada entorn proporciona les seues
     eines. En el cas de <code>psql</code> es disposa d'un editor del sistema operatiu integrat. En el cas de <code>pgAdmin4</code> es disposa
     d'una finestra o pestanya on es pot editar</p>
   
-    <h4>En psql</h4>
+    <h4>Des de psql</h4>
+    <pre>\i nom.sql   Carrega i executa el contingunt d'un fitxer</pre>
+    <p>I altres metacomandes relacionades:</p>
     <pre>
 \p           Vore el contingut del buffer 
 \e           Editar el contingut del buffer
@@ -139,7 +148,7 @@ INSERT (inserir dades), UPDATE (actualitzar dades), DELETE (esborrar dades), i a
     <p>\p, \i, \g, etc. són metacomandes pròpies de psql, no instruccions SQL del servidor PostgreSQL.</p>
   
 
-   <hr> <h4>En pgAdmin</h4>
+   <hr> <h4>Des de pgAdmin</h4>
     <img src="imgs/QueryToolWorkspace.png" class="imatge-dreta"  alt="QTW" style="width: 25%">
     <p>Des de Query Tool Workspace. Es treballa amb WorkSheets (pestanya oberta). Cada pestanya és una connexió</p>
     <p>Per executar una linia del WorkSheet, prem  Alt- F5</p>
@@ -148,8 +157,21 @@ INSERT (inserir dades), UPDATE (actualitzar dades), DELETE (esborrar dades), i a
     <p>Per recuperar el text guardat en una fitxer, → Open → o Ctrl-O </p>
     <p>Una altra forma de obrir un QueryToolWorkspace, des del menu (estaguent situat en una bbdd concreta), Tools, Query Tools, o 
       prement Atl-May-Q </p>
-      <hr>
-    <h3> Estructura bàsica d’un bloc <code>DO</code>  </h3>
+
+
+     <hr> <h4>Des del terminal</h4>
+      <pre>psql -U postgres -d empresa -f script.sql </pre>
+      <pre>psql -U postgres -d empresa < script.sql</pre>
+
+      <hr> <h4>Des d'altres aplicacions</h4>
+      <p>També podem executar guions SQL des de programes externs que utilitzen connectors o biblioteques per comunicar-se amb PostgreSQL.</p>
+    <ul> Exemples:
+      <li>Python: mitjançant biblioteques com psycopg.</li>
+      <li>Java: mitjançant JDBC.</li>
+      <li>PHP: mitjançant PDO o pg_connect().</li>
+    </ul>
+
+    <hr><h3> Estructura bàsica d’un bloc <code>DO</code>  </h3>
 
     <h3> Què és un bloc <strong><code>DO</code></strong> ?</h3>
     <p>
@@ -175,33 +197,51 @@ $$ LANGUAGE plpgsql;</pre>
     <pre>
 DO $$
 declare
- i int;
+    i int;
 BEGIN
     i := 445;
     RAISE NOTICE 'Hola món';
-	RAISE NOTICE 'valor de i %', i;
-	RAISE NOTICE 'valor de i*i %', i*i ;
-	RAISE NOTICE 'hui es   %', current_date;
+    RAISE NOTICE 'El valor de la variable és  %', i;
+    RAISE NOTICE 'El valor del quadrat de la variable és %', i*i ;
+    RAISE NOTICE 'Hui es   %', current_date;
 END;
 $$ LANGUAGE plpgsql;          </pre>
+
+<p>En PL/pgSQL, el símbol % dins d'un RAISE NOTICE és un marcador de posició (placeholder). 
+  Indica on s'ha d'inserir el valor que apareix després de la cadena de text.</p>
+<p>Es poden utilitzar diversos % en el mateix missatge. Cada marcador es reemplaça pel valor corresponent, seguint l'ordre dels arguments.
+El nombre de marcadors % ha de coincidir amb el nombre d'arguments que es passen després de la cadena.
+També es pot escriure %% per mostrar un símbol % literal, sense que s'interprete com un marcador de posició.   </p>
+
+
 <h3>psql i PL/pgSQL</h3>
 <ul>
   <li><strong>psql</strong> : és una eina de línia d'ordres que permet connectar-se a un servidor PostgreSQL, executar sentències SQL i PL/pgSQL, gestionar fitxers SQL i administrar la base de dades. També disposa de metacomandes pròpies, com ara \d, \c, \i o \dt.</li>
   <li><strong>PL/pgSQL</strong> : és un llenguatge procedural de PostgreSQL que amplia SQL amb funcionalitats de programació, com ara variables, condicionals (IF), bucles (LOOP, WHILE, FOR) i gestió d'excepcions.</li>
 </ul>
 
- <h3>PL/pgSQL és case-sensitive respecte als noms de variables, funcions i identificadors.</h3>
+<hr> <h3>PL/pgSQL NO és case-sensitive respecte als noms de variables, funcions i identificadors.</h3>
+ <ul>
+  <li>Paraules reservades: No distingeixen entre majúscules i minúscules (case-insensitive). Per exemple, BEGIN, begin i Begin són equivalents.</li>
+  <li>Identificadors sense cometes dobles: tampoc distingeixen entre majúscules i minúscules, perquè PostgreSQL els converteix a minúscules.</li>
+ </ul>
    
 <pre>
 DO $$
 DECLARE
-    x_valor int := 10;
-    X_VALOR int := 20;
-BEGIN
-    RAISE NOTICE 'x_valor = %, X_VALOR = %', x_valor, X_VALOR;
+    x int := 10;
+begin
+    RAISE NOTICE 'Valor de x = %, ', X;
 END;
 $$ LANGUAGE plpgsql;   </pre>
-
+<pre>CREATE TABLE Alumnes (     Id INTEGER,     Nom VARCHAR(50) );
+  és equivalente a 
+CREATE TABLE alumnes (     Id INTEGER,     Nom VARCHAR(50) );
+</pre>
+<pre>   Però no és equivalent a: 
+CREATE TABLE "Alumnes" (     "Id" INTEGER,     "Nom" VARCHAR(50) );
+</pre>
+<p>Encara que no és un ús habitual, el case-sensitive es pot "forçar" amb l'utilització de cometes dobles. </p>
   </section>
 
   
@@ -234,17 +274,17 @@ BEGIN
 END; 
 $$ LANGUAGE plpgsql; </code></pre>
 <pre>-- Tipus de dades en PL/pgSQL
-int         (enter)
-text        (string sense límit)
-varchar(n)  (string amb límit)
-numeric(p,s)  (decimals amb límit)
-numeric       (permet qualsevol nombre de decimals (més flexible))
-boolean
-DATE         (any,mes,dia)
-TIMESTAMP    (any,mes,dia, hora, min, seg, part de segon)
-RECORD
-ROW         
-int[]         (ARRAY de ints)
+text         (string sense límit)
+varchar(n)   (string amb límit)
+int          (enter)
+numeric(p,s) (decimals amb límit)
+numeric      (permet qualsevol nombre de decimals (més flexible))
+boolean       true  o   false
+DATE        (any,mes,dia)
+TIMESTAMP   (any,mes,dia, hora, min, seg, part de segon)
+RECORD       registre de composició variable
+ROW          fila amb una estructura definida
+int[]        (ARRAY de ints)
 Tipus compostos personalitzats (TYPE)
 </pre>
     
@@ -268,7 +308,7 @@ Tipus compostos personalitzats (TYPE)
         <tr>
           <td><code>DATE <br> timestamp</code></td>
           <td>Data i hora</td>
-          <td>now <br> current_date</td>
+          <td>current_date <br>now </td>
         </tr>
         <tr>
           <td><code>BOOLEAN</code></td>
@@ -298,6 +338,7 @@ $$ LANGUAGE plpgsql; </code></pre>
 
     
       <h2>🛠️ Com assignar valors</h2>
+      <p>En PL/pgSQL, l'operador d'assignació és  <code><strong>:=</strong></code> , que no és el mateix que <code><strong>=</strong></code> (que és l'operador de comparació)</p>
         <h3>-- En el bloc DECLARE</h3>
 <pre> v_nom       text := 'Anna';</pre>
         <h3>-- En el bloc principal BEGIN</h3>
@@ -356,6 +397,7 @@ I els operadors lògics tenen precedència entre ells. NOT té més precedència
     
       <hr><h3>🔤 2. Operacions amb cadenes de text  (strings)</h3>
       <p>Les cadenes (<code>VARCHAR</code>) es concatenen amb <code>||</code>  </p>
+      <p>Les cadenes (strings) en pl/pgsql, van entre cometes simples  <code>'Hola mon'</code> </p>
       <pre><code>DO $$
 DECLARE
     nom VARCHAR(20) := 'Joan';
@@ -1062,33 +1104,89 @@ WHERE n.nspname NOT LIKE 'pg_%'
 </section>
 
 
+<section id="esdeveniments">
+<h2>🚨 Disparadors i esdeveniments</h2>
+<h3>Identificar els esdeveniments susceptibles d'activar disparadors (triggers)</h3>
+<p>Un disparador o (<strong>trigger</strong>) és un mecanisme que permet executar automàticament una funció quan es produeix un <strong>esdeveniment</strong>  determinat sobre una taula o una vista.</p>
+
+  <p>Un trigger en PostgreSQL no es pot cridar manualment com una funció o procediment. Sempre s’executa automàticament quan passa un esdeveniment.</p>
+<p>Per a configurar correctament un disparador, primer cal identificar quins esdeveniments de la base de dades han de provocar-ne l'execució.</p>
+<p>En PostgreSQL, els disparadors associats a taules poden activar-se quan es produeixen quatre tipus principals d'operacions:</p>
+<table>
+    <thead>
+        <tr>             <th>Esdeveniment</th>             <th>Descripció</th>             <th>Exemple</th>         </tr>
+    </thead>
+    <tbody>
+        <tr>             <td><code>INSERT</code></td>             <td>Quan s'insereix un registre nou.</td>             <td>Afegir un nou alumne.</td>         </tr>
+        <tr>             <td><code>UPDATE</code></td>             <td>Quan es modifica un registre existent.</td>             <td>Canviar la nota d'un alumne.</td>         </tr>
+        <tr>             <td><code>DELETE</code></td>             <td>Quan s'elimina un registre.</td>             <td>Eliminar un alumne.</td>         </tr>
+        <tr>             <td><code>TRUNCATE</code></td>             <td>Quan s'eliminen tots els registres d'una taula mitjançant <code>TRUNCATE</code>.</td>             <td>Buidar la taula d'alumnes.</td>         </tr>
+    </tbody>
+</table>
+
+<h3>Identificar quan és necessari activar un disparador</h3>
+<p>Abans de crear un trigger, cal analitzar què volem controlar i en quin moment ha d'executar-se.</p>
+
+<h3>Moment d'execució: BEFORE, AFTER i INSTEAD OF</h3>
+<p>A més de l'esdeveniment, PostgreSQL permet indicar en quin moment s'ha d'executar el disparador.</p>
+<ul>
+  <li>BEFORE: s'executa abans de realitzar l'operació. És útil per validar o modificar les dades abans que s'emmagatzemen.</li>
+  <li>AFTER: s'executa després de realitzar l'operació. És útil per registrar canvis o actualitzar altres taules.</li>
+  <li>INSTEAD OF: substitueix l'operació original. S'utilitza principalment amb vistes.</li>
+</ul>
+
+<h3>Freqüència d'execució: FOR EACH ROW i FOR EACH STATEMENT</h3>
+<p>Cal determinar si el disparador s'ha d'executar una vegada per cada registre afectat o una sola vegada per cada sentència SQL.</p>
+<p>En PostgreSQL, si no s'indica FOR EACH ROW ni FOR EACH STATEMENT, el comportament per defecte és FOR EACH STATEMENT.</p>
+
+<hr> <ol>  <strong>Quan identifiquem els esdeveniments susceptibles d'activar disparadors, hem de determinar tres aspectes:</strong>
+  <li>Quin esdeveniment? INSERT, UPDATE, DELETE o TRUNCATE.</li>
+  <li>Quan s'executa? BEFORE, AFTER o INSTEAD OF.</li>
+  <li>Amb quina freqüència? FOR EACH ROW o FOR EACH STATEMENT.</li>
+</ol>
+<p class="tips">Un disparador no s'executa perquè nosaltres cridem directament la seua funció, sinó perquè es produeix un esdeveniment que compleix les condicions definides en la seua creació.</p>
+
+<h3>més tipus d'esdeveniments que poden activar disparadors</h3>
+<p>PostgreSQL distingeix principalment tres categories de disparadors:</p>
+<ul>
+  <li>Disparadors sobre esdeveniments en taules (DML) <code>INSERT, UPDATE, DELETE, TRUNCATE</code></li>
+  <li>Disparadors sobre esdeveniments del sistema (DDL) <code>CREATE, ALTER, DROP</code> (amb EVENT TRIGGER)</li>
+  <li>Disparadors sobre esdeveniments de connexió i transacció <code>LOGIN, <s>LOGOUT, COMMIT, ROLLBACK</s> </code> (amb EVENT TRIGGER)</li>
+</ul>
+</section>
 
 
 <section id="disparadors">
   <h2>🚨 Disparadors (Triggers) en PostgreSQL</h2>
 
-  <h3>📘 Què és un trigger?</h3>
-  <p>
-    Un <strong>trigger</strong> és un bloc de codi PL/pgSQL que s’executa automàticament quan es produeix un <strong>esdeveniment</strong> 
-    (com un INSERT, UPDATE o DELETE) sobre una taula o vista.   </p>
-    <p>Un trigger en PostgreSQL no es pot cridar manualment com una funció o procediment. Sempre s’executa automàticament quan passa un esdeveniment.</p>
+<h3>Utilització de NEW i OLD en els disparadors (triggers)</h3>
+<p>En PostgreSQL, quan s'executa un disparador sobre una taula, podem necessitar consultar els valors d'un registre <strong>abans de realitzar una operació o després de realitzar-la</strong>.</p>
+<p>Per accedir a aquests valors, PostgreSQL proporciona dues variables especials:</p>
+<ul> 
+    <li><code>OLD</code>: permet accedir als valors del registre abans de l'operació. (Exemple <code>  OLD.nota</code> )</li>
+    <li><code>NEW</code>: permet accedir als valors del registre després de l'operació.</li>
+</ul>
+<p>Aquestes variables es poden utilitzar dins de la funció associada al disparador per consultar o manipular les dades.</p>
 
-  <h3> El bloc de codi del trigger s'executara:</h3>
-  <ul>
-    <li><strong>BEFORE</strong>: abans de l’esdeveniment</li>
-    <li><strong>AFTER</strong>: després de l’esdeveniment</li>
-  </ul>
-  <p>Segons el cas, dins del bloc de codi, es poden utilitzar valors d’una fila abans de la operació o després de l’operació: 
-   <br> Per fer això s'usarà <code><strong>NEW.  o  OLD.</strong></code></p>
+<h3> Quan s'utilitza OLD i NEW?</h3>
+<p>La disponibilitat d'aquestes variables depén del tipus d'operació que activa el disparador:</p>
+<table>
+    <thead>
+        <tr>             <th>Operació</th>            <th>OLD</th>            <th>NEW</th>        </tr>
+    </thead>
+    <tbody>
+        <tr>            <td><code>INSERT</code></td>            <td>No disponible</td>            <td>Registre que s'insereix.</td>        </tr>
+        <tr>            <td><code>UPDATE</code></td>            <td>Registre abans de la modificació.</td>            <td>Registre després de la modificació.</td>        </tr>
+        <tr>            <td><code>DELETE</code></td>            <td>Registre que s'elimina.</td>            <td>No disponible.</td>        </tr>
+    </tbody>
+</table>
 
-  <h3> Nivells d’actuació</h3>
-  <ul>
-    <li> <strong>Fila a fila : FOR EACH ROW</strong> → actua per cada fila afectada (s'indica posant FOR EACH ROW)</li>
-    <li> <strong>Per esdeveniment : FOR EACH STATEMENT</strong> → actua una sola vegada per operació (s'indica no posant res)</li>
-  </ul>
-  <p>En PostgreSQL, si no s'indica FOR EACH ROW ni FOR EACH STATEMENT, el comportament per defecte és FOR EACH STATEMENT.</p>
   
-  <h3> Sintaxi bàsica (fila a fila)</h3>
+<h3> Sintaxi bàsica (fila a fila)</h3>
+<ol> <strong>En PostgreSQL, un disparador (trigger) està format per dos elements que treballen conjuntament:</strong> 
+  <li>    Funció (trigger function): conté el codi PL/pgSQL que s'executarà quan es produïsca l'esdeveniment. Defineix què s'ha de fer.  </li>
+  <li>Disparador (trigger): estableix quan s'ha d'executar la funció, és a dir, davant de quin esdeveniment, en quin moment i amb quina freqüència.</li>
+</ol>
   <pre>
 -- 1. Crear la funció del trigger
 CREATE OR REPLACE FUNCTION log_alumne_insert()

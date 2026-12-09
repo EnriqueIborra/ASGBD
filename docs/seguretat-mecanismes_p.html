@@ -814,7 +814,7 @@ SELECT pg_backup_stop();
 SELECT pg_switch_wal();     </pre>
 
    <p>Aquestes funcions NO fan el backup, sinó que preparen PostgreSQL perquè TU pugues fer una còpia física consistent</p>
-<p>Que fa: Marca l’inici d’un backup físic. Força que tot estigui consistent al disc. Comença a registrar informació especial als WAL</p>
+<p>Que fa: Marca l’inici d’un backup físic. Força que tot estiga consistent al disc. Comença a registrar informació especial als WAL</p>
 <p>Després s'ha de fer la còpia amb <strong>pg_basebackup</strong></p>
             
   <hr>  <h3> Escenaris de recuperació</h3>
@@ -856,11 +856,9 @@ pg_ctl start
     <li> Documentar el procediment de recuperació</li>
   </ul>        
 
-  <h3> Conclusió</h3>
-  <p>
-    Disposar d’un pla de còpies de seguretat fiable i efectiu és <strong>fonamental per garantir la seguretat i continuïtat</strong> de qualsevol sistema basat en PostgreSQL.
-    Les eines com RMAN i Data Pump permeten adaptar-se a múltiples escenaris, i una bona estratègia de backup ha d’estar acompanyada d’una política de recuperació clara.
-  </p>
+  
+  <p class="tips">Disposar d’un pla de còpies de seguretat fiable i efectiu és <strong>fonamental per garantir la seguretat i continuïtat</strong> de qualsevol sistema basat en PostgreSQL.
+    Les eines com RMAN i Data Pump permeten adaptar-se a múltiples escenaris, i una bona estratègia de backup ha d’estar acompanyada d’una política de recuperació clara.   </p>
 
 
 </section>
@@ -1008,7 +1006,7 @@ pg_ctl start
         <p id="feedback"></p>
         <button id="btn-pista" onclick="mostrarPista()">🕵️‍♂️ Vols una pista?</button>
         <button id="btn-seguent" onclick="seguentPregunta()">      ➕ Següent pregunta </button>
-        <button id="btn-reiniciar" onclick="carregarPreguntes('preguntes32p_1')">🔁 Reiniciar</button>
+        <button id="btn-reiniciar" onclick="carregarPreguntes('preguntes32p','3h-0')">🔁 Reiniciar</button>
         <p id="pista"></p>
          
    </section>
@@ -1017,7 +1015,7 @@ pg_ctl start
 <script src="scriptsunitats.js"></script>
 <script>
  // Executar en carregar la pàgina
-  window.onload = carregarPreguntes('preguntes32p_1');
+  window.onload = carregarPreguntes('preguntes32p__1');
   // canviar nom de preguntes en  button onclick="carregarPreguntes(
 
 </script>
