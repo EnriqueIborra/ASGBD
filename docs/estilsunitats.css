@@ -21,9 +21,23 @@
     --gradr2: #d65858 ;
     --gradv1:  #469438 ;  
     --gradv2:  #68ec8d;
+    --prebg:  #f4f4f4;
     --alert: #f1ad79; ;
     --tips: #b1e8c6 ;
+    --tipspre: #a2cab2;
+    --activ: #fde2e2;
+    --activpre: #db9d9d;
     --preg: #edec94  ;
+    --infobg: #dceeff;
+    --h1: #6b3082; 
+    --h2: #2e4684;
+    --h3: #246c89;
+    --h4: #8b8031;
+    --buttonbg: #ffffff;
+    --quizzbg: white;
+    --radius:16px;
+    --shadow:    0 10px 30px rgba(0,0,0,.25);
+    --transition:.25s ease;    
   }
 
 
@@ -45,9 +59,20 @@
     --gradr2:  #481d1d;
     --gradv1:  #469438 ;  
     --gradv2:  #68ec8d;
+    --prebg :  #343451;
     --alert: #b86059; ;
     --tips: #84ad93 ;
-    --preg: #6b6905  ;   
+    --tipspre: #769b85;
+    --activ: #6b3a3a;
+    --activpre: #8d4a4a;   
+    --preg: #6b6905  ;  
+    --infobg: #244663 ; 
+    --h1: #7a5a87; 
+    --h2: #364f8d;
+    --h3: #516c7e;
+    --h4: #817a45;
+    --buttonbg: #7a82a7;
+    --quizzbg: #332950; 
   }
 
   body {
@@ -84,9 +109,7 @@
     font-size: 22px;
     color: var(--text-color-head);
     margin: 0;
-   
   }
-
 
   nav {
     width: 260px;
@@ -136,6 +159,7 @@
     background: linear-gradient(180deg, #469438, #68ec8d);
     color: white;
   }
+  /*   fi    les fulles de repas  i de seguretat  i dates  canvia el color, perquè és un nivell més */
 
 
   main {
@@ -153,11 +177,10 @@
     scroll-margin-top: 100px; /* Ajusta aquest valor segons l'alçada del teu header */
   }
 
-  h2 {
-    color: var(--text-color-head);   /* #1f3c88; */
-    font-size: 24px;
-    margin-bottom: 10px;
-  }
+
+  h2 {  color: var(--text-color-head);   font-size: 24px;   margin-bottom: 10px;  }
+  h3 {  color: var(--h3);   font-size: 20px;   margin-bottom: 10px;  }
+  h4 {  color: var(--h4);   font-size: 18px;   margin-bottom: 10px;  }
 
   ul {
     padding-left: 20px;
@@ -195,14 +218,9 @@
 }
 
 /* Estils per als elements de codi */
-pre {
-  background: #f7f9fc;
-  border-radius: 8px;
-  overflow-x: auto;
-  font-family: 'Courier New', monospace;
-}
 
 pre {
+  font-family: 'Courier New', monospace;  
   background-color: var(--bg-color) ;
   color: var(--text-color);
   padding: 10px;
@@ -215,6 +233,7 @@ pre {
 .pre-container pre{
   padding-top: 27px;
 }
+
 .code-type{
   position: absolute;
   top: 5px;
@@ -226,8 +245,6 @@ pre {
   cursor: pointer;
   border-radius: 4px;
   transition: background-color 0.2s;
-
-
 }
 
 .copy-button  {
@@ -265,29 +282,41 @@ th {
   background-color: var(--bg-color2);
 }
 
-.alert {
-    padding: 7px;
-    background: var(--alert);
-    color: var(--text-color);
-    border-left: 6px solid #f39c12;
-  }
-.tips {
-    padding: 7px;
-    background: var(--tips);
-   color: var(--text-color);    
-    border-left: 6px solid #27ae60;
-  }
 
-  .preg {
-    padding: 7px;
+
+/*       Cuadros colors informatius*/
+.activitat, .activitat2, .alert, .tips, .info, .preg { 
+    position:relative;
+    margin:30px 0;
     margin-left: 10px;
-    background: var(--preg) ;
-    color: var(--text-color);    
-    border-left: 6px solid #ffff00;
-  }
+    padding:15px 15px;
+    border-left:6px solid;
+    border-radius:12px;
+    box-shadow:var(--shadow);
+    color: var(--text-color);
+}
 
+.alert {  background: var(--alert);      border-left: 6px solid #f39c12;   }
+.tips {   background: var(--tips);      border-left: 6px solid #27ae60;  }
+.preg {  background: var(--preg) ;     border-left: 6px solid #ffff00;   }
+.info {  background: var(--infobg) ;     border-left: 6px solid #1a116b;   }
 
+/*   per posar un icono semi-transparent en cada targeta  */
+.activitat::before,  .tips::before, .alert::before, .info::before
+{  position:absolute;
+    top:18px;
+    right:20px;
+    font-size:1.8rem;
+    opacity:.18;
+}
+.activitat::before{ content:"🛠️";  }
+.tips::before {     content: "💡"; }
+.alert::before {     content: "⚠️"; }
+.info::before {     content: "ℹ️"  }
+.preg::before {     content: "?"  }
   
+
+
 /* Per a RA*/
   .ras { 
      font-size: 1rem;
@@ -299,10 +328,30 @@ th {
     margin-bottom: 10px;}
 
 
-   /* test final unitat*/
+/*aplica estils als elements HTML <details> i <summary>, 
+que s'utilitzen conjuntament per crear contingut desplegable sense necessitat de JavaScript.*/
+summary {
+  color: var(--text-color);
+  background-color: var(--tips) ;
+  cursor: pointer;
+  font-weight: bold;
+}
+details[open] {
+  color: var(--text-color);
+  background-color: var(--tips) ;
+  margin-bottom: 8px;
+  border: 1px solid #ccc;
+  padding: 8px;
+  border-radius: 6px;
+}
+/* fi  <details> i <summary>,    */
 
+
+
+
+/* test final unitat*/
 .quiz-container {
-            background: white;
+            background-color: var(--quizzbg) ;
             padding: 10px;
             border-radius: 8px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
@@ -310,6 +359,7 @@ th {
             width: 100%;
             text-align: center;
         }
+.quiz-container #pregunta-text pre { text-align:left ; }
 
 .options {
     display: flex;
@@ -318,14 +368,13 @@ th {
     margin-top: 10px;
 }
 
-
 button {
     padding: 5px;
     font-size: 14px;
     cursor: pointer;
     border: 2px solid #ddd;
     border-radius: 5px;
-    background-color: #fff;
+    background-color: var(--buttonbg);
     transition: background 0.3s;
 }
 button:hover {
@@ -339,6 +388,8 @@ button:hover {
     overflow: hidden;
     margin-bottom: 15px;
 }
+
+body.dark-mode #progress-container { background: #17283b;}
 
 #progress-bar {
     height: 20px;
@@ -354,9 +405,6 @@ button:hover {
     white-space: nowrap;
     transition: width 0.3s ease;
 }
-      /* test final unitat*/
-
-.quiz-container #pregunta-text pre { text-align:left ; }
 
 #pista{  opacity: 0.5; }
 #feedback {
@@ -367,14 +415,8 @@ button:hover {
 .correct { color: #2ecc71; }
 .incorrect { color: #e74c3c; }
 
- body.dark-mode .quiz-container  {
-            background: rgb(51, 41, 80); }
- body.dark-mode button  {
-            background: rgb(122, 130, 167); }
-
-body.dark-mode #progress-container { background: #17283b;}
-
  /* fi  test final unitat*/
+
 
 
  /*  posar/ llevar   dark mode    */
@@ -415,3 +457,22 @@ body.dark-mode #progress-container { background: #17283b;}
   body.dark-mode .hgi-moon-02 {
     transform: translateX(5px);
 }
+ /*  fi  posar/ llevar   dark mode    */
+
+
+
+
+ /* codi per autonumerar activitats*/
+ body {
+    counter-reset: activitat;
+}
+.activitat2 {
+    counter-increment: activitat;
+}
+.activitat2::before {
+    content: "Activitat " counter(activitat);
+    font-weight: bold;
+    display: block;
+    margin-bottom: 10px;
+}
+ /* fi codi per autonumerar activitats*/

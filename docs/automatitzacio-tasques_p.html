@@ -221,8 +221,9 @@ També es pot escriure %% per mostrar un símbol % literal, sense que s'interpre
 </ul>
 
 <hr> <h3>PL/pgSQL NO és case-sensitive respecte als noms de variables, funcions i identificadors.</h3>
+<p>PL/pgSQL segueix les regles de PostgreSQL per al tractament dels identificadors.</p>
  <ul>
-  <li>Paraules reservades: No distingeixen entre majúscules i minúscules (case-insensitive). Per exemple, BEGIN, begin i Begin són equivalents.</li>
+  <li>Paraules reservades: No distingeixen entre majúscules i minúscules. Per exemple, BEGIN, begin i Begin són equivalents.</li>
   <li>Identificadors sense cometes dobles: tampoc distingeixen entre majúscules i minúscules, perquè PostgreSQL els converteix a minúscules.</li>
  </ul>
    
@@ -242,6 +243,14 @@ CREATE TABLE alumnes (     Id INTEGER,     Nom VARCHAR(50) );
 CREATE TABLE "Alumnes" (     "Id" INTEGER,     "Nom" VARCHAR(50) );
 </pre>
 <p>Encara que no és un ús habitual, el case-sensitive es pot "forçar" amb l'utilització de cometes dobles. </p>
+<hr>
+<h3>LANGUAGE</h3>
+<p>En PostgreSQL, la clàusula LANGUAGE indica el llenguatge en què està escrit el cos d'una funció o procediment. <br>
+LANGUAGE és opcional. Si s'omet, PostgreSQL utilitza plpgsql per defecte.   <br>
+Es pot ometre, situar-la al final, o situar-la al principi, entre DO i $$ <br>
+PostgreSQL permet crear funcions i procediments emmagatzemats utilitzant diversos llenguatges de programació, no únicament PL/pgSQL. <br>
+Altres llenguatges que postgres permet:  <code><strong>c, sql, plpgsql, plpython3u, plperl, plctl</strong></code> ,  
+alguns dels quals cal instal·lar extensió  </p>
   </section>
 
   
@@ -897,7 +906,10 @@ Nota important (seguretat) - 👉 Un procediment pot executar-se amb:
      Si es posa , serà després de  LANGUAGE plpgsql
 </pre>
 
-   <h4>Procediment amb parametres</h4>
+  <p class="alert"> LANGUAGE  Es pot situar tant abans com després de la clàusula AS $$ ... $$. Les dues formes són correctes i equivalents. <br>
+  Per convenció, és habitual situar LANGUAGE plpgsql abans d'AS. </p>
+
+<h4>Procediment amb parametres</h4>
    <pre>
 -- Definir procediment
 CREATE PROCEDURE suma(a int, b int)
@@ -1330,7 +1342,7 @@ DROP SEQUENCE seq_alumnes;   </pre>
 INSERT INTO factures (id, data_emissio) VALUES (NEXTVAL('seq_factura'), now() );   </pre>
 
 <hr><h3>Identity Column</h3>
-<p>Una <strong>identity column</strong>  és un altre mecanisme d’postgres per generar valors sencers seqüencials únics i
+<p>Una <strong>identity column</strong>  és un altre mecanisme de postgres per generar valors sencers seqüencials únics i
    assignar-li'ls a camps numèrics; s'utilitzen generalment per a les claus primàries de les taules 
    garantint que els seus valors no es repetisquen.</p>
 <pre>CREATE TABLE alumnes (
