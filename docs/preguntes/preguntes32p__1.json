@@ -1,0 +1,593 @@
+[
+  {
+    "CE": "3h-0",
+    "titol": "Un servidor PostgreSQL deixa de funcionar i el sistema activa automàticament una rèplica perquè les aplicacions continuen funcionant. Quin principi de la triada CID s'està reforçant?",
+    "titol-curt": "Alta disponibilitat",
+    "pista": "Identifica quin objectiu es busca quan es vol evitar que una fallada interrompa el servei.",
+    "opcions": [
+      {
+        "text": "La integritat, perquè permet conservar les dades sense alteracions.",
+        "correcte": false,
+        "feedback": "La integritat protegeix l'exactitud i la coherència de les dades, però no garanteix que el servei continue accessible."
+      },
+      {
+        "text": "La disponibilitat, perquè permet mantindre l'accés al servei.",
+        "correcte": true,
+        "feedback": "Correcte. L'activació automàtica d'una rèplica permet continuar oferint el servei quan falla el servidor principal."
+      },
+      {
+        "text": "La confidencialitat, perquè evita l'accés a informació no autoritzada.",
+        "correcte": false,
+        "feedback": "La confidencialitat protegeix la informació davant d'accessos no autoritzats, independentment de la continuïtat del servei."
+      },
+      {
+        "text": "La integritat, perquè permet recuperar les dades després d'una fallada.",
+        "correcte": false,
+        "feedback": "La recuperació de dades està relacionada amb la continuïtat i la recuperació davant de fallades, però no és l'objectiu principal de la integritat."
+      }
+    ]
+  },
+  {
+    "comentari": "h-0 triada CID",
+    "CE": "3h-0",
+    "titol": "Quin és l'objectiu principal de la confidencialitat dins de la triada CID aplicada a PostgreSQL?",
+    "titol-curt": "Confidencialitat",
+    "pista": "Pensa en la protecció de la informació davant de persones que no haurien de consultar-la.",
+    "opcions": [
+      {
+        "text": "Garantir que les dades es recuperen després d'una fallada del servidor.",
+        "correcte": false,
+        "feedback": "Això està relacionat amb la disponibilitat i els mecanismes de recuperació davant d'incidències."
+      },
+      {
+        "text": "Assegurar que les dades no es modifiquen sense els permisos necessaris.",
+        "correcte": false,
+        "feedback": "Això correspon a la integritat, que protegeix les dades davant de modificacions no autoritzades."
+      },
+      {
+        "text": "Evitar que la informació siga accessible per persones sense autorització.",
+        "correcte": true,
+        "feedback": "Correcte. La confidencialitat limita l'accés a la informació als usuaris que tenen els permisos corresponents."
+      },
+      {
+        "text": "Mantindre la base de dades operativa davant de fallades del sistema.",
+        "correcte": false,
+        "feedback": "Això correspon a la disponibilitat, que busca mantindre l'accés al servei quan es produeixen incidències."
+      }
+    ]
+  },
+  {
+    "CE": "3h-0",
+    "titol": "Una base de dades ha de garantir que no s'introduïsquen registres amb valors duplicats en una columna que ha de ser única. Quin mecanisme contribueix directament a aconseguir-ho?",
+    "titol-curt": "Restriccions",
+    "pista": "Busca el mecanisme que permet establir condicions que les dades han de complir.",
+    "opcions": [
+      {
+        "text": "Una restricció CHECK sobre la columna corresponent.",
+        "correcte": false,
+        "feedback": "CHECK permet validar condicions sobre els valors de cada registre, però no impedeix que dos registres diferents tinguen el mateix valor."
+      },
+      {
+        "text": "Un índex ordinari sobre la columna corresponent.",
+        "correcte": false,
+        "feedback": "Un índex ordinari accelera les consultes sobre la columna, però permet que existisquen valors repetits."
+      },
+      {
+        "text": "Una restricció UNIQUE sobre la columna corresponent.",
+        "correcte": true,
+        "feedback": "Correcte. UNIQUE impedeix que dos registres tinguen el mateix valor en la columna o combinació de columnes especificada."
+      },
+      {
+        "text": "Una clau forana vinculada a la columna corresponent.",
+        "correcte": false,
+        "feedback": "Una clau forana comprova que els valors referencien registres existents en una altra taula, però no garanteix per si mateixa que siguen únics."
+      }
+    ]
+  },
+  {
+    "CE": "3h-1",
+    "titol": "Una aplicació es connecta a PostgreSQL amb sslmode=verify-full. Què comprova este mode de connexió?",
+    "titol-curt": "Mode SSL verify-full",
+    "pista": "Diferencia entre obligar a utilitzar SSL i comprovar la identitat del servidor.",
+    "opcions": [
+      {
+        "text": "Obliga a utilitzar SSL, però no comprova la identitat del servidor.",
+        "correcte": false,
+        "feedback": "Incorrecte. Este comportament correspon al mode require, que obliga a utilitzar SSL però no valida el nom del servidor."
+      },
+      {
+        "text": "Permet utilitzar SSL només quan el servidor no disposa de certificat.",
+        "correcte": false,
+        "feedback": "Incorrecte. verify-full exigeix les comprovacions del certificat i del nom del servidor; no és un mode de connexió sense certificat."
+      },
+      {
+        "text": "Comprova el certificat de l'autoritat certificadora, però no el nom del servidor.",
+        "correcte": false,
+        "feedback": "Incorrecte. Esta comprovació correspon a verify-ca, que valida el certificat però no verifica també el nom del servidor."
+      },
+      {
+        "text": "Valida el certificat i comprova que el nom del servidor coincideix.",
+        "correcte": true,
+        "feedback": "Correcte. verify-full comprova que el certificat és vàlid i que la identitat del servidor coincideix amb el nom utilitzat en la connexió."
+      }
+    ]
+  },
+  {
+    "CE": "3h-1",
+    "titol": "Quina combinació de funcions de pgcrypto permet emmagatzemar una contrasenya utilitzant bcrypt i verificar-la posteriorment?",
+    "titol-curt": "Hash de contrasenyes",
+    "pista": "Fixa't en les funcions que generen el salt i calculen l'empremta de la contrasenya.",
+    "opcions": [
+      {
+        "text": "pgp_sym_encrypt i pgp_sym_decrypt",
+        "correcte": false,
+        "feedback": "Incorrecte. Estes funcions serveixen per xifrar i desxifrar dades amb una clau, no per generar i verificar hashes bcrypt."
+      },
+      {
+        "text": "digest i pgp_sym_encrypt",
+        "correcte": false,
+        "feedback": "Incorrecte. digest genera empremtes hash, però esta combinació no implementa el mecanisme de bcrypt amb salt."
+      },
+      {
+        "text": "crypt i gen_salt('bf')",
+        "correcte": true,
+        "feedback": "Correcte. gen_salt('bf') genera un salt per a bcrypt i crypt calcula el hash. Per verificar la contrasenya, es torna a calcular el hash utilitzant el valor emmagatzemat com a referència."
+      },
+      {
+        "text": "digest i gen_salt('sha256')",
+        "correcte": false,
+        "feedback": "Incorrecte. digest permet generar hashes com SHA-256, però la combinació indicada no utilitza bcrypt."
+      }
+    ]
+  },
+  {
+    "CE": "3h-1",
+    "titol": "Un administrador executa CREATE EXTENSION pgcrypto, però després no pot utilitzar algunes de les seues funcions sense indicar l'esquema. Quina pot ser la causa?",
+    "titol-curt": "Extensió i search_path",
+    "pista": "Recorda com determina PostgreSQL en quins esquemes ha de buscar les funcions i altres objectes.",
+    "opcions": [
+      {
+        "text": "L'extensió només permet executar consultes SELECT.",
+        "correcte": false,
+        "feedback": "Incorrecte. Les funcions de pgcrypto es poden utilitzar en diferents operacions SQL, no exclusivament en consultes SELECT."
+      },
+      {
+        "text": "L'esquema on està instal·lada no està inclòs en search_path.",
+        "correcte": true,
+        "feedback": "Correcte. search_path determina en quins esquemes PostgreSQL busca els objectes quan no s'indica explícitament el seu esquema."
+      },
+      {
+        "text": "L'extensió necessita activar SSL/TLS abans d'executar les seues funcions.",
+        "correcte": false,
+        "feedback": "Incorrecte. SSL/TLS protegeix les comunicacions de xarxa i no és un requisit general per executar les funcions de pgcrypto."
+      },
+      {
+        "text": "L'extensió només es pot utilitzar des de funcions PL/pgSQL.",
+        "correcte": false,
+        "feedback": "Incorrecte. Les funcions de pgcrypto també es poden utilitzar directament en sentències SQL, com ara INSERT o SELECT."
+      }
+    ]
+  },
+  {
+    "CE": "3h-2",
+    "titol": "Una empresa instal·la pgAudit per millorar el control de les operacions realitzades en PostgreSQL. On s'emmagatzema la informació generada per esta extensió?",
+    "titol-curt": "Emmagatzematge de pgAudit",
+    "pista": "Recorda si pgAudit utilitza una taula pròpia o el sistema de registre del servidor.",
+    "opcions": [
+      {
+        "text": "En una taula especial creada automàticament dins de cada base de dades.",
+        "correcte": false,
+        "feedback": "Incorrecte. Segons el material, pgAudit no emmagatzema els registres en una taula de la base de dades."
+      },
+      {
+        "text": "En un fitxer independent dins del directori de cada usuari.",
+        "correcte": false,
+        "feedback": "Incorrecte. Els registres de pgAudit s'integren en el sistema de logs del servidor PostgreSQL."
+      },
+      {
+        "text": "En els logs del servidor PostgreSQL.",
+        "correcte": true,
+        "feedback": "Correcte. pgAudit genera informació d'auditoria que s'escriu en els logs del servidor, segons la configuració del sistema de registre."
+      },
+      {
+        "text": "En els registres interns de l'extensió, accessibles mitjançant pgAdmin.",
+        "correcte": false,
+        "feedback": "Incorrecte. pgAudit no utilitza uns registres interns consultables des de pgAdmin, sinó els logs del servidor."
+      }
+    ]
+  },
+  {
+    "comentari": "h-2 auditoria",
+    "CE": "3h-2",
+    "titol": "Quin és l'objectiu principal d'una auditoria en PostgreSQL?",
+    "titol-curt": "Objectiu de l'auditoria",
+    "pista": "Pensa en quina informació permet obtindre l'auditoria sobre les accions dels usuaris.",
+    "opcions": [
+      {
+        "text": "Analitzar el rendiment de les consultes i detectar operacions lentes.",
+        "correcte": false,
+        "feedback": "Això correspon principalment a la monitorització i l'anàlisi del rendiment, que permeten identificar problemes d'eficiència."
+      },
+      {
+        "text": "Registrar les operacions realitzades pels usuaris i identificar-ne l'origen.",
+        "correcte": true,
+        "feedback": "Correcte. L'auditoria registra les activitats de la base de dades i permet reconstruir què s'ha fet, quan i per qui, segons la configuració."
+      },
+      {
+        "text": "Controlar les operacions que cada usuari pot executar sobre les taules.",
+        "correcte": false,
+        "feedback": "Això correspon al control d'accés mitjançant rols i permisos, que determina quines operacions estan autoritzades."
+      },
+      {
+        "text": "Registrar els canvis efectuats per recuperar versions anteriors de les dades.",
+        "correcte": false,
+        "feedback": "Això està relacionat amb els mecanismes de recuperació i registre de canvis, però l'auditoria busca deixar constància de les activitats realitzades."
+      }
+    ]
+  },
+  {
+    "CE": "3h-2",
+    "titol": "Quina és una limitació important de l'auditoria bàsica basada en els logs del servidor?",
+    "titol-curt": "Limitacions dels logs",
+    "pista": "Pensa en els problemes que poden aparéixer quan es registra massa informació.",
+    "opcions": [
+      {
+        "text": "No permet registrar cap tipus de consulta SQL.",
+        "correcte": false,
+        "feedback": "Incorrecte. Amb la configuració adequada, els logs poden registrar les sentències SQL executades pels usuaris."
+      },
+      {
+        "text": "Només funciona quan s'utilitza l'extensió pgAudit.",
+        "correcte": false,
+        "feedback": "Incorrecte. L'auditoria bàsica es pot configurar mitjançant els paràmetres de registre del servidor, sense necessitat de pgAudit."
+      },
+      {
+        "text": "Pot generar massa informació i resulta difícil d'analitzar.",
+        "correcte": true,
+        "feedback": "Correcte. Registrar totes les consultes pot saturar els logs i, com que la informació no està estructurada específicament per a l'auditoria, pot ser difícil d'analitzar."
+      },
+      {
+        "text": "Guarda obligatòriament els registres en una taula de PostgreSQL.",
+        "correcte": false,
+        "feedback": "Incorrecte. Els logs del servidor s'emmagatzemen en fitxers o es poden enviar a altres destinacions, com syslog."
+      }
+    ]
+  },
+  {
+    "CE": "3h-3",
+    "titol": "En una taula alumnes es defineix edat INTEGER CHECK (edat >= 16). Quin tipus d'integritat representa esta restricció?",
+    "titol-curt": "Integritat de domini",
+    "pista": "Observa que la condició limita els valors que pot prendre una columna.",
+    "opcions": [
+      {
+        "text": "Integritat d'entitat, perquè identifica cada alumne de manera única.",
+        "correcte": false,
+        "feedback": "Incorrecte. La integritat d'entitat s'aconsegueix mitjançant una clau primària que identifica cada fila."
+      },
+      {
+        "text": "Integritat referencial, perquè comprova la relació amb una altra taula.",
+        "correcte": false,
+        "feedback": "Incorrecte. La integritat referencial controla les relacions entre taules mitjançant claus foranes."
+      },
+      {
+        "text": "Integritat d'usuari, perquè aplica una regla definida per una aplicació externa.",
+        "correcte": false,
+        "feedback": "Incorrecte. La condició CHECK és una restricció definida directament en la base de dades, no una validació externa de l'aplicació."
+      },
+      {
+        "text": "Integritat de domini, perquè limita els valors permesos en la columna edat.",
+        "correcte": true,
+        "feedback": "Correcte. CHECK (edat >= 16) impedeix introduir valors que no complisquen la condició establida per a la columna."
+      }
+    ]
+  },
+  {
+    "CE": "3h-3",
+    "titol": "Una taula alumnes conté una columna id_curs que fa referència a la columna id de la taula cursos. Quina restricció evita assignar un curs que no existeix?",
+    "titol-curt": "Integritat referencial",
+    "pista": "Pensa en la restricció que connecta una columna amb la clau d'una altra taula.",
+    "opcions": [
+      {
+        "text": "Una restricció CHECK sobre la columna id_curs.",
+        "correcte": false,
+        "feedback": "Incorrecte. CHECK permet limitar els valors segons una condició, però no comprova per si mateixa que el valor existisca en una altra taula."
+      },
+      {
+        "text": "Una clau forana FOREIGN KEY que referencie cursos(id).",
+        "correcte": true,
+        "feedback": "Correcte. FOREIGN KEY garanteix la integritat referencial i evita que id_curs faça referència a un curs inexistent."
+      },
+      {
+        "text": "Una clau primària PRIMARY KEY sobre la columna id_curs.",
+        "correcte": false,
+        "feedback": "Incorrecte. PRIMARY KEY garanteix la unicitat i l'absència de valors nuls, però no comprova que el curs existisca en l'altra taula."
+      },
+      {
+        "text": "Una restricció DEFAULT que assigne un identificador de curs.",
+        "correcte": false,
+        "feedback": "Incorrecte. DEFAULT proporciona un valor per defecte, però no garanteix que este valor corresponga a un curs existent."
+      }
+    ]
+  },
+  {
+    "CE": "3h-3",
+    "titol": "Una taula d'alumnes utilitza una columna id definida com a PRIMARY KEY. Quin tipus d'integritat s'està garantint?",
+    "titol-curt": "Integritat d'entitat",
+    "pista": "Relaciona la clau primària amb la identificació única de cada fila.",
+    "opcions": [
+      {
+        "text": "Integritat referencial, perquè relaciona registres de taules diferents.",
+        "correcte": false,
+        "feedback": "Incorrecte. La integritat referencial es garanteix mitjançant claus foranes que relacionen taules."
+      },
+      {
+        "text": "Integritat de domini, perquè limita els valors possibles de la columna.",
+        "correcte": false,
+        "feedback": "Incorrecte. La integritat de domini controla els valors o formats permesos, per exemple mitjançant CHECK."
+      },
+      {
+        "text": "Integritat d'entitat, perquè identifica cada fila de manera única i no nul·la.",
+        "correcte": true,
+        "feedback": "Correcte. PRIMARY KEY garanteix que cada fila tinga un identificador únic i que este no puga ser NULL."
+      },
+      {
+        "text": "Integritat d'usuari, perquè aplica normes definides per l'aplicació.",
+        "correcte": false,
+        "feedback": "Incorrecte. La integritat d'usuari aplica regles específiques de negoci, mentre que PRIMARY KEY garanteix la identificació única de les files."
+      }
+    ]
+  },
+  {
+    "CE": "3h-4",
+    "titol": "Quina propietat ACID garanteix que una transacció es complete totalment o que no s'aplique cap dels seus canvis?",
+    "titol-curt": "Atomicitat",
+    "pista": "Relaciona esta propietat amb l'expressió «tot o res».",
+    "opcions": [
+      {
+        "text": "Consistència, perquè manté la base de dades en un estat vàlid.",
+        "correcte": false,
+        "feedback": "Incorrecte. La consistència garanteix que la transacció deixe la base de dades en un estat vàlid, però no descriu el principi de «tot o res»."
+      },
+      {
+        "text": "Atomicitat, perquè totes les operacions s'executen o no se'n confirma cap.",
+        "correcte": true,
+        "feedback": "Correcte. L'atomicitat garanteix que una transacció no quede aplicada només parcialment."
+      },
+      {
+        "text": "Aïllament, perquè cada transacció funciona com si fora l'única.",
+        "correcte": false,
+        "feedback": "Incorrecte. L'aïllament controla com interactuen les transaccions simultànies, no si els canvis s'apliquen totalment o parcialment."
+      },
+      {
+        "text": "Durabilitat, perquè els canvis confirmats són permanents.",
+        "correcte": false,
+        "feedback": "Incorrecte. La durabilitat garanteix que els canvis confirmats es conserven, però no defineix el principi de «tot o res»."
+      }
+    ]
+  },
+  {
+    "CE": "3h-4",
+    "titol": "En PostgreSQL, un usuari executa BEGIN, després CREATE TABLE prova (id int) i finalment ROLLBACK. Què passa amb la taula?",
+    "titol-curt": "Transaccions i DDL",
+    "pista": "Recorda si les operacions de definició d'estructures, com CREATE TABLE, són transaccionals en PostgreSQL.",
+    "opcions": [
+      {
+        "text": "La taula es crea i es confirma automàticament abans del ROLLBACK.",
+        "correcte": false,
+        "feedback": "Incorrecte. En PostgreSQL, CREATE TABLE pot formar part d'una transacció i no es confirma implícitament en este cas."
+      },
+      {
+        "text": "La taula no existeix perquè el ROLLBACK desfà la creació.",
+        "correcte": true,
+        "feedback": "Correcte. PostgreSQL permet executar CREATE TABLE dins d'una transacció. En desfer-la amb ROLLBACK, també s'anul·la la creació de la taula."
+      },
+      {
+        "text": "La taula es crea, però queda inaccessible fins a executar COMMIT.",
+        "correcte": false,
+        "feedback": "Incorrecte. Si s'executa ROLLBACK, la creació de la taula s'anul·la; no queda simplement pendent."
+      },
+      {
+        "text": "PostgreSQL genera un error perquè CREATE TABLE no es pot executar dins d'una transacció.",
+        "correcte": false,
+        "feedback": "Incorrecte. CREATE TABLE és una operació transaccional en PostgreSQL i es pot desfer amb ROLLBACK."
+      }
+    ]
+  },
+  {
+    "CE": "3h-4",
+    "titol": "Una transacció conté dos SAVEPOINT, anomenats punt1 i punt2. Si s'executa ROLLBACK TO punt1, què ocorre?",
+    "titol-curt": "SAVEPOINT",
+    "pista": "Recorda que els punts de salvaguarda permeten desfer canvis sense anul·lar necessàriament tota la transacció.",
+    "opcions": [
+      {
+        "text": "Es desfan tots els canvis de la transacció i esta finalitza.",
+        "correcte": false,
+        "feedback": "Incorrecte. Això és el comportament d'un ROLLBACK complet, no d'un ROLLBACK TO."
+      },
+      {
+        "text": "Es confirmen els canvis fets fins a punt1 i la transacció finalitza.",
+        "correcte": false,
+        "feedback": "Incorrecte. SAVEPOINT no confirma canvis. ROLLBACK TO desfà els canvis posteriors al punt indicat, però no confirma la transacció."
+      },
+      {
+        "text": "Es desfan els canvis posteriors a punt1 i la transacció continua activa.",
+        "correcte": true,
+        "feedback": "Correcte. ROLLBACK TO punt1 recupera l'estat de la transacció en aquell punt i permet continuar treballant dins de la mateixa transacció."
+      },
+      {
+        "text": "Es desfan només els canvis realitzats després de punt2.",
+        "correcte": false,
+        "feedback": "Incorrecte. El punt de referència és punt1, per tant també es desfan els canvis fets entre punt1 i punt2."
+      }
+    ]
+  },
+  {
+    "CE": "3h-5",
+    "titol": "Una empresa necessita fer una còpia d'una base de dades PostgreSQL per migrar-la a un altre entorn i poder seleccionar algunes taules. Quina eina és més adequada?",
+    "titol-curt": "Ús de pg_dump",
+    "pista": "Busca l'eina que permet exportar dades de manera selectiva i en un format portable.",
+    "opcions": [
+      {
+        "text": "pg_basebackup, perquè permet seleccionar taules i exportar-les en SQL.",
+        "correcte": false,
+        "feedback": "Incorrecte. pg_basebackup genera una còpia física completa i no permet seleccionar taules individualment."
+      },
+      {
+        "text": "pg_backup_start(), perquè exporta directament les taules en forma de sentències SQL.",
+        "correcte": false,
+        "feedback": "Incorrecte. pg_backup_start() prepara PostgreSQL per fer una còpia física consistent, però no exporta directament les dades."
+      },
+      {
+        "text": "pg_dump, perquè permet fer còpies lògiques i seleccionar les taules que es volen exportar.",
+        "correcte": true,
+        "feedback": "Correcte. pg_dump és adequat per a migracions i exportacions selectives, ja que permet generar còpies lògiques i seleccionar taules."
+      },
+      {
+        "text": "WAL, perquè permet exportar qualsevol taula independentment de la resta de la base de dades.",
+        "correcte": false,
+        "feedback": "Incorrecte. WAL registra canvis de la base de dades i s'utilitza en estratègies de recuperació, però no és una eina d'exportació selectiva de taules."
+      }
+    ]
+  },
+  {
+    "CE": "3h-5",
+    "titol": "Quina és la funció dels registres WAL en una estratègia de recuperació PITR?",
+    "titol-curt": "WAL i recuperació PITR",
+    "pista": "Pensa en com es poden recuperar els canvis produïts després de fer una còpia base.",
+    "opcions": [
+      {
+        "text": "Emmagatzemar els canvis necessaris per avançar la recuperació fins a un moment concret.",
+        "correcte": true,
+        "feedback": "Correcte. En una recuperació PITR es restaura una còpia base i s'apliquen els registres WAL posteriors fins a arribar al moment desitjat."
+      },
+      {
+        "text": "Guardar una exportació SQL completa de totes les taules de la base de dades.",
+        "correcte": false,
+        "feedback": "Incorrecte. WAL no és una exportació SQL, sinó un registre de canvis que PostgreSQL utilitza per a la recuperació."
+      },
+      {
+        "text": "Substituir la còpia base i permetre recuperar la base de dades sense cap backup previ.",
+        "correcte": false,
+        "feedback": "Incorrecte. PITR necessita una còpia base i els registres WAL corresponents per reconstruir l'estat de la base de dades."
+      },
+      {
+        "text": "Registrar únicament les connexions i desconnexions dels usuaris.",
+        "correcte": false,
+        "feedback": "Incorrecte. Els registres WAL contenen informació dels canvis necessaris per a la recuperació, no són simplement registres d'activitat dels usuaris."
+      }
+    ]
+  },
+  {
+    "CE": "3h-5",
+    "titol": "Una empresa vol recuperar una base de dades PostgreSQL fins a l'estat que tenia en una hora concreta del dia anterior. Quina estratègia necessita?",
+    "titol-curt": "Recuperació puntual",
+    "pista": "Pensa en el mecanisme que combina una còpia base amb els registres de canvis posteriors.",
+    "opcions": [
+      {
+        "text": "Una còpia lògica amb pg_dump, perquè permet indicar l'hora exacta de restauració.",
+        "correcte": false,
+        "feedback": "Incorrecte. pg_dump genera còpies lògiques, però no permet per si mateix recuperar la base de dades fins a un instant concret."
+      },
+      {
+        "text": "Una còpia física amb pg_basebackup i la recuperació dels registres WAL.",
+        "correcte": true,
+        "feedback": "Correcte. PITR combina una còpia base amb els registres WAL per reconstruir l'estat de la base de dades fins al moment indicat."
+      },
+      {
+        "text": "Una còpia de les taules afectades amb pg_dump i l'execució d'un ROLLBACK.",
+        "correcte": false,
+        "feedback": "Incorrecte. ROLLBACK desfà canvis d'una transacció activa, però no permet recuperar l'estat de la base de dades d'un moment anterior."
+      },
+      {
+        "text": "Una còpia dels fitxers del sistema operatiu sense necessitat de conservar els registres WAL.",
+        "correcte": false,
+        "feedback": "Incorrecte. Per a una recuperació PITR cal disposar d'una còpia base i dels registres WAL necessaris per aplicar els canvis posteriors."
+      }
+    ]
+  },
+  {
+    "comentari": "h-6  normativa",
+    "CE": "3h-6",
+    "titol": "Quina és la finalitat principal del Reglament General de Protecció de Dades (RGPD)?",
+    "titol-curt": "Finalitat del RGPD",
+    "pista": "Pensa en els drets que protegeix el reglament en relació amb la informació personal.",
+    "opcions": [
+      {
+        "text": "Regular l'ús de les bases de dades en les empreses europees",
+        "correcte": false,
+        "feedback": "Incorrecte. El RGPD no regula exclusivament les bases de dades, sinó el tractament de dades personals."
+      },
+      {
+        "text": "Establir normes comunes per a l'intercanvi de dades entre empreses",
+        "correcte": false,
+        "feedback": "Incorrecte. L'intercanvi de dades pot estar subjecte al RGPD, però no és la seua finalitat principal."
+      },
+      {
+        "text": "Protegir els drets fonamentals de les persones respecte de les seues dades personals",
+        "correcte": true,
+        "feedback": "Correcte. El RGPD té com a objectiu protegir els drets i les llibertats de les persones pel que fa al tractament de les seues dades personals."
+      },
+      {
+        "text": "Garantir la seguretat dels sistemes informàtics de les organitzacions",
+        "correcte": false,
+        "feedback": "Incorrecte. La seguretat dels sistemes és important, però el RGPD se centra en la protecció de les dades personals i dels drets de les persones."
+      }
+    ]
+  },
+  {
+    "CE": "3h-6",
+    "titol": "Quin és l'objectiu principal de l'informe CCN-CERT BP/24 sobre bases de dades?",
+    "titol-curt": "Informe CCN-CERT BP/24",
+    "pista": "És un document tècnic que recull recomanacions per millorar la protecció dels sistemes d'informació.",
+    "opcions": [
+      {
+        "text": "Establir els requisits legals obligatoris per a totes les bases de dades europees",
+        "correcte": false,
+        "feedback": "Incorrecte. L'informe és un document de recomanacions tècniques, no un reglament europeu que establisca obligacions legals."
+      },
+      {
+        "text": "Proporcionar recomanacions i bones pràctiques de seguretat en bases de dades",
+        "correcte": true,
+        "feedback": "Correcte. El CCN-CERT BP/24 ofereix recomanacions tècniques per ajudar les organitzacions a millorar la ciberseguretat de les seues bases de dades."
+      },
+      {
+        "text": "Descriure exclusivament els procediments per recuperar dades perdudes",
+        "correcte": false,
+        "feedback": "Incorrecte. La recuperació de dades és només una possible part de la seguretat; l'informe aborda recomanacions de seguretat en bases de dades de manera més àmplia."
+      },
+      {
+        "text": "Definir els drets digitals de les persones usuàries dels serveis públics",
+        "correcte": false,
+        "feedback": "Incorrecte. La definició de drets digitals correspon al marc normatiu, mentre que aquest informe se centra en recomanacions de ciberseguretat."
+      }
+    ]
+  },
+  {
+    "CE": "3h-6",
+    "titol": "Quin dret permet a una persona sol·licitar que s'eliminen les seues dades personals quan es complisquen les condicions legals?",
+    "titol-curt": "Dret de supressió",
+    "pista": "També es coneix habitualment com a dret a l'oblit.",
+    "opcions": [
+      {
+        "text": "Dret de rectificació",
+        "correcte": false,
+        "feedback": "Incorrecte. El dret de rectificació permet corregir dades personals inexactes o incompletes."
+      },
+      {
+        "text": "Dret d'oposició",
+        "correcte": false,
+        "feedback": "Incorrecte. El dret d'oposició permet oposar-se a determinats tractaments de dades personals."
+      },
+      {
+        "text": "Dret a la portabilitat",
+        "correcte": false,
+        "feedback": "Incorrecte. El dret a la portabilitat permet rebre les dades personals i, en determinats casos, transmetre-les a un altre responsable."
+      },
+      {
+        "text": "Dret de supressió",
+        "correcte": true,
+        "feedback": "Correcte. El dret de supressió, conegut també com a dret a l'oblit, permet sol·licitar l'eliminació de dades personals quan es donen les condicions previstes en la normativa."
+      }
+    ]
+  }
+]
